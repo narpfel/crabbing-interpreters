@@ -348,7 +348,13 @@ impl<'a> Compiler<'a> {
                     self.compile_expr(lhs);
                     self.code.push(LoadMethod(attribute.id()));
                     self.exit_expression(self.code.len());
-                    self.compile_call(&expr.into_variant(), 2, CallMethod, ShortCallMethod, Pop23);
+                    self.compile_call(
+                        &expr.into_variant(),
+                        2,
+                        CallMethod,
+                        ShortCallMethod,
+                        Some(Pop2),
+                    );
                 }
                 Expression::Super { super_, this, attribute } => {
                     self.enter_expression(self.code.len(), callee);
@@ -356,11 +362,17 @@ impl<'a> Compiler<'a> {
                     self.compile_load(super_);
                     self.code.push(SuperForCall(attribute.id()));
                     self.exit_expression(self.code.len());
-                    self.compile_call(&expr.into_variant(), 2, CallMethod, ShortCallMethod, Pop23);
+                    self.compile_call(
+                        &expr.into_variant(),
+                        2,
+                        CallMethod,
+                        ShortCallMethod,
+                        Some(Pop2),
+                    );
                 }
                 _ => {
                     self.compile_expr(callee);
-                    self.compile_call(&expr.into_variant(), 1, Call, ShortCall, Pop2);
+                    self.compile_call(&expr.into_variant(), 1, Call, ShortCall, None);
                 }
             },
             Expression::Attribute { lhs, attribute } => {
@@ -446,7 +458,7 @@ impl<'a> Compiler<'a> {
         stack_slot_count_occupied_by_callee: usize,
         long_call: impl FnOnce(CallInner) -> Bytecode,
         short_call: impl FnOnce(CallInner) -> Bytecode,
-        pop: Bytecode,
+        pop: Option<Bytecode>,
     ) {
         for arg in call.arguments {
             self.compile_expr(arg);
@@ -465,7 +477,9 @@ impl<'a> Compiler<'a> {
             short_call(inner)
         };
         self.code.push(call);
-        self.code.push(pop);
+        if let Some(pop) = pop {
+            self.code.push(pop);
+        }
     }
 
     fn enter_expression(&mut self, at: usize, expr: &'a Expression<'a>) {

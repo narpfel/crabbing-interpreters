@@ -59,13 +59,12 @@ StoreGlobalByName (33):      1000000
            Return (38):      9000000
     BuildFunction (39):      3000005
               End (40):            1
-             Pop2 (41):      9000000
-            Pop23 (42):      4000000
-       BuildClass (43):      2000002
-            Super (44):      1000000
-     SuperForCall (45):      1000000
-         ConstNil (46):     10000000
-        ConstTrue (47):      2000000
-       ConstFalse (48):      3000000
-      ConstNumber (49):   1063000005
-            Total     :   2285000034
+             Pop2 (41):      4000000
+       BuildClass (42):      2000002
+            Super (43):      1000000
+     SuperForCall (44):      1000000
+         ConstNil (45):     10000000
+        ConstTrue (46):      2000000
+       ConstFalse (47):      3000000
+      ConstNumber (48):   1063000005
+            Total     :   2276000034

@@ -243,7 +243,6 @@ bytecode! {
         BuildFunction(u32),
         End,
         Pop2,
-        Pop23,
         BuildClass(u32),
         Super(InternedString),
         SuperForCall(InternedString),
@@ -310,7 +309,6 @@ impl fmt::Display for Bytecode {
             BuildFunction(meta_index) => write!(f, "build_function {meta_index}"),
             End => write!(f, "end"),
             Pop2 => write!(f, "pop2"),
-            Pop23 => write!(f, "pop23"),
             BuildClass(meta_index) => write!(f, "build_class {meta_index}"),
             Super(name) => write!(f, "super {name}"),
             SuperForCall(name) => write!(f, "super {name} (immediate_call)"),
@@ -430,7 +428,6 @@ fn validate_bytecode(
             | Bytecode::Return
             | Bytecode::End
             | Bytecode::Pop2
-            | Bytecode::Pop23
             | Bytecode::Super(_)
             | Bytecode::SuperForCall(_)
             | Bytecode::ConstNil

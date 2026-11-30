@@ -199,6 +199,12 @@ impl<'a, 'b> Vm<'a, 'b> {
         SetSpOnDrop::new(self.stack_base, sp)
     }
 
+    fn pop2(&mut self, sp: &mut NonNull<nanboxed::Value<'a>>) {
+        let value = self.stack_mut(sp).pop();
+        self.stack_mut(sp).pop();
+        self.stack_mut(sp).push(value);
+    }
+
     #[cfg_attr(not(debug_assertions), inline(always))]
     fn collect_if_necessary(&self, sp: NonNull<nanboxed::Value<'a>>) {
         if self.env.gc.collection_necessary() {
@@ -593,6 +599,7 @@ pub(crate) fn execute_bytecode<'a>(
             *pc = unsafe { pc.add(target.cast()) };
         }
         Return => {
+            vm.pop2(sp);
             CallFrame {
                 pc: *pc,
                 offset: *offset,
@@ -629,17 +636,7 @@ pub(crate) fn execute_bytecode<'a>(
             assert!(vm.stack(*sp).is_empty());
             return Err(None);
         }
-        Pop2 => {
-            let value = vm.stack_mut(sp).pop();
-            vm.stack_mut(sp).pop();
-            vm.stack_mut(sp).push(value);
-        }
-        Pop23 => {
-            let value = vm.stack_mut(sp).pop();
-            vm.stack_mut(sp).pop();
-            vm.stack_mut(sp).pop();
-            vm.stack_mut(sp).push(value);
-        }
+        Pop2 => vm.pop2(sp),
         BuildClass(metadata_index) => {
             let Metadata::Class { name, methods, base_error_location } =
                 vm.metadata[metadata_index.cast()]
@@ -949,6 +946,7 @@ fn execute_call<'a>(
                 for _ in 0..argument_count {
                     vm.stack_mut(sp).pop();
                 }
+                vm.stack_mut(sp).pop();
                 vm.stack_mut(sp).push(value.into_nanboxed());
                 Ok(*sp)
             }
@@ -988,7 +986,7 @@ fn execute_call<'a>(
                         || callee,
                     )?,
                     Some(_) => unreachable!(),
-                    None if argument_count == 0 => (),
+                    None if argument_count == 0 => vm.pop2(sp),
                     None => Err(Box::new(Error::ArityMismatch {
                         callee,
                         expected: 0,
