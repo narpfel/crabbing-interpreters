@@ -1146,6 +1146,7 @@ fn execute_attribute_lookup<'a>(
 }
 
 mod stack_ref {
+    use std::fmt;
     use std::marker::PhantomData;
     use std::mem::ManuallyDrop;
     use std::ops::Deref;
@@ -1216,6 +1217,15 @@ mod stack_ref {
 
         fn deref(&self) -> &Self::Target {
             &self.stack
+        }
+    }
+
+    impl<T> fmt::Debug for StackRef<'_, T>
+    where
+        T: fmt::Debug,
+    {
+        fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+            self.stack.deref().fmt(f)
         }
     }
 }
