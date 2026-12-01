@@ -73,7 +73,7 @@ impl fmt::Debug for F64WithProvenance {
     }
 }
 
-#[derive(Debug, Clone, Copy)]
+#[derive(Clone, Copy)]
 pub struct Value<'a> {
     data: F64WithProvenance,
     _value: PhantomData<Unboxed<'a>>,
@@ -146,6 +146,12 @@ impl<'a> Value<'a> {
 unsafe impl Trace for Value<'_> {
     fn trace(&self) {
         self.parse().trace();
+    }
+}
+
+impl fmt::Debug for Value<'_> {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        self.parse().fmt(f)
     }
 }
 
