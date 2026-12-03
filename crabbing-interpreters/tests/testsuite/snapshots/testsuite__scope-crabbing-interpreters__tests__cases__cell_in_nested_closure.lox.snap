@@ -1,0 +1,32 @@
+---
+source: crabbing-interpreters/tests/testsuite/main.rs
+info:
+  program: crabbing-interpreters
+  args:
+    - "--loop=ast"
+    - crabbing-interpreters/tests/cases/cell_in_nested_closure.lox
+    - "--scopes"
+    - "--stop-at=scopes"
+---
+success: true
+exit_code: 0
+----- stdout -----
+(program
+   (fun main (global @1) [] [None, None]
+      (block
+         (var hello_world (cell @0) "hello world")
+         (fun f1 (local @0) [] [Some(0)]
+            (block
+               (expr (cell hello_world @0))))
+         (var other_cell (cell @1) 42.0)
+         (fun f2 (local @1) [] [Some(1)]
+            (block
+               (fun inner (local @0) [] [Some(0), Some(0)]
+                  (block
+                     (print (cell hello_world @0))
+                     (expr (cell other_cell @1))))
+               (expr (call +1 (local inner @0)))))
+         (expr (call +2 (local f2 @1)))))
+   (expr (call +2 (global main @1))))
+
+----- stderr -----
