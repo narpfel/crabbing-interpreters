@@ -1,0 +1,27 @@
+fun main() {
+    var hello_world = "hello world";
+
+    fun f1() {
+        hello_world;
+    }
+
+    var other_cell = 42;
+    fun f2() {
+        fun inner() {
+            print hello_world;
+            print other_cell;
+            hello_world = "inner";
+            other_cell = 27;
+        }
+        inner();
+        print hello_world;
+        print other_cell;
+        hello_world = "f2";
+        other_cell = 123;
+    }
+    f2();
+    print hello_world;
+    print other_cell;
+}
+
+main();

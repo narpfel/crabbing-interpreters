@@ -1,0 +1,19 @@
+---
+source: crabbing-interpreters/tests/testsuite/main.rs
+info:
+  program: crabbing-interpreters
+  args:
+    - "--loop=threaded"
+    - crabbing-interpreters/tests/cases/cell_in_nested_closure.lox
+---
+success: true
+exit_code: 0
+----- stdout -----
+hello world
+42
+inner
+27
+f2
+123
+
+----- stderr -----
