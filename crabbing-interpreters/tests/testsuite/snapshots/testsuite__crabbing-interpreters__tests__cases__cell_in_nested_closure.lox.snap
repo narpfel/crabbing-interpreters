@@ -9,9 +9,9 @@ info:
 success: true
 exit_code: 0
 ----- stdout -----
-42
-42
 hello world
+42
+inner
 27
 f2
 123

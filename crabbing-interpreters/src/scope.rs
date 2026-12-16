@@ -1340,13 +1340,12 @@ fn cell_slots<'a>(
                     unreachable!()
                 };
                 match variable.target() {
-                    Target::Local(_) => {
+                    Target::Local(_) | Target::Cell(_) => {
                         let slot = scopes.local_to_cell(*variable);
                         cells[i] = Some(slot);
                     }
                     Target::GlobalByName => unreachable!(),
                     Target::GlobalBySlot(_) => unreachable!(),
-                    Target::Cell(slot) => cells[i] = Some(slot),
                 }
             }
         }
