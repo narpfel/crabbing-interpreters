@@ -9,7 +9,7 @@ fun main() {
     fun f2() {
         fun inner() {
             print hello_world;
-            other_cell;
+            print other_cell;
         }
         inner();
     }

@@ -24,7 +24,7 @@ exit_code: 0
                (fun inner (local @0) [] [Some(0), Some(0)]
                   (block
                      (print (cell hello_world @0))
-                     (expr (cell other_cell @1))))
+                     (print (cell other_cell @1))))
                (expr (call +1 (local inner @0)))))
          (expr (call +2 (local f2 @1)))))
    (expr (call +2 (global main @1))))
