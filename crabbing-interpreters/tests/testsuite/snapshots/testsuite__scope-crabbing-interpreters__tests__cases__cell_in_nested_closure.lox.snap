@@ -19,14 +19,22 @@ exit_code: 0
             (block
                (expr (cell hello_world @0))))
          (var other_cell (cell @1) 42.0)
-         (fun f2 (local @1) [] [Some(1)]
+         (fun f2 (local @1) [] [Some(1), Some(0)]
             (block
                (fun inner (local @0) [] [Some(0), Some(0)]
                   (block
                      (print (cell hello_world @0))
-                     (print (cell other_cell @1))))
-               (expr (call +1 (local inner @0)))))
-         (expr (call +2 (local f2 @1)))))
+                     (print (cell other_cell @1))
+                     (expr (= (cell hello_world @0) "inner"))
+                     (expr (= (cell other_cell @1) 27.0))))
+               (expr (call +1 (local inner @0)))
+               (print (cell hello_world @1))
+               (print (cell other_cell @0))
+               (expr (= (cell hello_world @1) "f2"))
+               (expr (= (cell other_cell @0) 123.0))))
+         (expr (call +2 (local f2 @1)))
+         (print (cell hello_world @0))
+         (print (cell other_cell @1))))
    (expr (call +2 (global main @1))))
 
 ----- stderr -----

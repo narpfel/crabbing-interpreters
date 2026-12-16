@@ -11,5 +11,9 @@ exit_code: 0
 ----- stdout -----
 42
 42
+hello world
+27
+f2
+123
 
 ----- stderr -----
